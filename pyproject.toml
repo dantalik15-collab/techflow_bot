@@ -1,0 +1,34 @@
+[project]
+name = "techflow-bot"
+version = "0.1.0"
+description = "Telegram-бот TechFlow Inc. с RAG и Function Calling через Groq"
+requires-python = ">=3.11"
+dependencies = [
+    "aiogram>=3.15.0",
+    "openai>=1.60.0",
+    "chromadb>=1.0.0",
+    "sentence-transformers>=3.3.0",
+    "aiosqlite>=0.21.0",
+    "matplotlib>=3.9.0",
+    "pydantic-settings>=2.7.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "pytest-mock>=3.14.0",
+    "ruff>=0.9.0",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "TCH"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
